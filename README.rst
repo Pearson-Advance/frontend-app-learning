@@ -138,6 +138,20 @@ This MFE can be customized using `Frontend Plugin Framework <https://github.com/
 
 The parts of this MFE that can be customized in that manner are documented `here </src/plugin-slots>`_.
 
+Completion on Next
+==================
+
+When the LMS Waffle switch ``completion.enable_completion_tracking`` is on,
+both Next buttons complete eligible blocks in the current unit for enrolled
+learners in regular courses and CCXs. Learning uses the existing LMS
+completion tracking status. No additional setting is required. If tracking
+is off or the status is unavailable, Next only navigates.
+
+Preview, impersonation and locked sequences are excluded. A failed save or
+a five-second timeout still allows navigation. Unplayed videos and unanswered
+problems can count toward completion-based prerequisites. This action does
+not submit answers or award grades.
+
 Environment Variables
 =====================
 

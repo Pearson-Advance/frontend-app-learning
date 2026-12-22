@@ -15,40 +15,20 @@ interface Props {
   isAtTop: boolean;
 }
 
-export const NextUnitTopNavTriggerSlot : React.FC<Props> = ({
-  disabled,
-  buttonText,
-  nextLink,
-  sequenceId,
-  onClickHandler,
-  variant,
-  buttonStyle,
-  isAtTop,
-}) => (
+// The plugin framework composes callbacks supplied on both the child and the slot.
+// Group the defaults so each handler runs once, while allowing slot overrides.
+const DefaultNextButton = ({ defaults, ...overrides }: { defaults: Props } & Partial<Props>) => {
+  const props = { ...defaults, ...overrides };
+  // The Ulmo framework turns falsy slot props into empty strings.
+  return <NextButton {...props} disabled={Boolean(props.disabled)} isAtTop={Boolean(props.isAtTop)} />;
+};
+
+export const NextUnitTopNavTriggerSlot: React.FC<Props> = ({ ...props }) => (
   <PluginSlot
     id="org.openedx.frontend.learning.next_unit_top_nav_trigger.v1"
     idAliases={['next_unit_top_nav_trigger_slot']}
-    pluginProps={{
-      disabled,
-      buttonText,
-      nextLink,
-      sequenceId,
-      onClickHandler,
-      variant,
-      buttonStyle,
-      isAtTop,
-    }}
+    pluginProps={props}
   >
-    <NextButton
-      {...{
-        variant,
-        buttonStyle,
-        onClickHandler,
-        nextLink,
-        disabled,
-        buttonText,
-        isAtTop,
-      }}
-    />
+    <DefaultNextButton defaults={props} />
   </PluginSlot>
 );

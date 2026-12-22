@@ -9,6 +9,7 @@ import {
 } from '@openedx/paragon/icons';
 import { isRtl, getLocale } from '@edx/frontend-platform/i18n';
 
+import useCompletionOnNext from '../useCompletionOnNext';
 import UnitNavigationEffortEstimate from '../UnitNavigationEffortEstimate';
 
 const NextButton = ({
@@ -17,7 +18,7 @@ const NextButton = ({
   nextLink,
   variant,
   buttonStyle,
-  disabled,
+  disabled: navigationDisabled,
   hasEffortEstimate,
   isAtTop,
 }) => {
@@ -39,16 +40,19 @@ const NextButton = ({
 
   const nextArrow = getNextArrow();
 
-  const onClick = () => {
+  const navigateNext = () => {
     navigate(navLink);
     onClickHandler();
   };
+  const { disabled, onClick } = useCompletionOnNext({
+    disabled: navigationDisabled, isAtTop, nextLink, navigateNext,
+  });
 
   if (isAtTop) {
     return (
       <IconButton
         className={`${buttonStyle} icon-hover`}
-        onClick={onClick}
+        onClick={onClick || navigateNext}
         src={nextArrow}
         disabled={disabled}
         iconAs={Icon}
@@ -62,7 +66,7 @@ const NextButton = ({
       variant={variant}
       className={buttonStyle}
       disabled={disabled}
-      onClick={onClickHandler}
+      onClick={onClick || onClickHandler}
       as={disabled ? undefined : Link}
       to={disabled ? undefined : navLink}
       iconAfter={nextArrow}
@@ -74,6 +78,7 @@ const NextButton = ({
 
 NextButton.defaultProps = {
   hasEffortEstimate: false,
+  isAtTop: false,
 };
 
 NextButton.propTypes = {
@@ -84,7 +89,7 @@ NextButton.propTypes = {
   buttonStyle: PropTypes.string.isRequired,
   disabled: PropTypes.bool.isRequired,
   hasEffortEstimate: PropTypes.bool,
-  isAtTop: PropTypes.bool.isRequired,
+  isAtTop: PropTypes.bool,
 };
 
 export default NextButton;
